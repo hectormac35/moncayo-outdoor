@@ -2,19 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
 import { useCarrito } from "@/lib/carrito/tienda-carrito";
+import { useCarritoCargado } from "@/lib/carrito/usar-carrito-cargado";
 import { UMBRAL_ENVIO_GRATIS, claveLinea, costeEnvio, subtotal } from "@/lib/carrito/logica";
 import { euros } from "@/lib/formato";
-
-/** true cuando el carrito guardado en el navegador ya se ha cargado. */
-function useCarritoCargado() {
-  return useSyncExternalStore(
-    (avisar) => useCarrito.persist.onFinishHydration(avisar),
-    () => useCarrito.persist.hasHydrated(),
-    () => false,
-  );
-}
 
 export function ResumenCarrito() {
   const cargado = useCarritoCargado();
@@ -81,9 +72,9 @@ export function ResumenCarrito() {
         {faltaParaGratis > 0 && (
           <p className="mt-4 text-sm text-niebla">Te faltan {euros(faltaParaGratis)} para el envío gratis.</p>
         )}
-        <button type="button" disabled className="mt-6 w-full cursor-not-allowed bg-grafito-3 py-4 font-display text-lg font-bold uppercase tracking-wider text-niebla" title="Se conectará con el servicio de pedidos de NexusCommerce">
-          Tramitar pedido · Próximamente
-        </button>
+        <Link href="/checkout" className="mt-6 block w-full bg-senal py-4 text-center font-display text-lg font-bold uppercase tracking-wider text-grafito transition hover:bg-senal-oscuro">
+          Tramitar pedido
+        </Link>
       </aside>
     </div>
   );

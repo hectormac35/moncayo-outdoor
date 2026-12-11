@@ -14,7 +14,8 @@ Tienda online de una marca **ficticia** de material técnico de montaña, creada
 - **TypeScript** y **Tailwind CSS 4** (sistema de diseño propio: colores, tipografías y animaciones)
 - **Zustand** para el carrito, guardado en el navegador
 - **GSAP + ScrollTrigger** y **Lenis** para los efectos de scroll
-- **Vitest** para las pruebas de la lógica de catálogo y carrito
+- **Vitest** para las pruebas de la lógica de catálogo, carrito, validaciones y cálculo de pedidos
+- **jose** para cifrar la sesión
 - **Playwright** para las pruebas de extremo a extremo en navegador (escritorio y móvil), con **axe** para accesibilidad
 - Fuentes autoalojadas (Barlow Condensed e Inter) con Fontsource
 
@@ -26,6 +27,7 @@ Tienda online de una marca **ficticia** de material técnico de montaña, creada
 - Catálogo con búsqueda, filtros por sección, categoría, talla, color, precio y stock, orden y paginación. Los filtros viven en la URL, así se pueden compartir y funcionan sin JavaScript.
 - Ficha de producto con galería, selector de color y talla, y URL legible (`/producto/bota-vignemale-gtx`)
 - Carrito lateral y página de carrito con cálculo de envío
+- **Cuenta y checkout completos**: registro e inicio de sesión, datos de envío validados, confirmación del pedido y «Mis pedidos» (ver abajo)
 - **Modo demo**: si la API no está configurada o no responde, la tienda usa un catálogo de ejemplo con los mismos 31 productos que NexusCommerce, así la web publicada funciona siempre.
 
 ## Puesta en marcha
@@ -70,7 +72,7 @@ npm run build
 npm run test:e2e    # recorridos completos en Chromium, en escritorio y en móvil (Playwright)
 ```
 
-Las pruebas de extremo a extremo hacen lo mismo que un cliente: recorren la portada, filtran el catálogo por sección, buscan productos, eligen talla y añaden al carrito (y comprueban que se guarda al recargar), cambian cantidades y visitan una página que no existe. También comprueban que la escena de capas reacciona al scroll, que con «reducir movimiento» no se activa el scroll suave y que la portada no tiene errores de accesibilidad graves (axe, WCAG 2 A y AA). Se ejecutan en GitHub Actions en cada cambio.
+Las pruebas de extremo a extremo hacen lo mismo que un cliente: compran de principio a fin (registro, envío, confirmación, «Mis pedidos» y cerrar sesión), intentan colar un precio falso, recorren la portada, filtran el catálogo por sección, buscan productos, eligen talla y añaden al carrito (y comprueban que se guarda al recargar), cambian cantidades y visitan una página que no existe. También comprueban que la escena de capas reacciona al scroll, que con «reducir movimiento» no se activa el scroll suave y que la portada no tiene errores de accesibilidad graves (axe, WCAG 2 A y AA). Se ejecutan en GitHub Actions en cada cambio.
 
 ## Despliegue
 
@@ -80,6 +82,19 @@ Variables de entorno (ver `.env.example`):
 
 - `NEXT_PUBLIC_SITE_URL`: dirección pública, para las URL absolutas de la imagen al compartir.
 - `NEXUS_API_URL`: dirección del gateway de NexusCommerce. Sin ella, la tienda funciona en modo demo.
+- `SESSION_SECRET`: secreto de 32 caracteres o más para cifrar la sesión. Obligatorio con la API; en modo demo, si falta, se usa uno de demostración.
+
+## Cuentas y pedidos
+
+El recorrido de compra completo: carrito → entrar o crear cuenta → datos de envío → confirmación → «Mis pedidos».
+
+- **Sesión segura (patrón BFF)**: el inicio de sesión lo hace el servidor de Next.js contra el servicio de identidad de NexusCommerce. Los tokens JWT se guardan **cifrados** (JWE, A256GCM) en una cookie `httpOnly` y `SameSite=Lax`: el JavaScript del navegador nunca los ve.
+- **Renovación automática**: el `proxy` de Next.js protege `/cuenta`, `/checkout` y `/pedido` y, cuando el token de acceso (15 min) está a punto de caducar, lo renueva con el de refresco (7 días). Como NexusCommerce rota los tokens de refresco, las precargas no renuevan, para que no se pisen.
+- **El precio no lo pone el navegador**: al confirmar solo viaja qué producto, cuántas unidades, talla y color. Con la API, NexusCommerce saca el usuario del token y el precio del catálogo; en modo demo, el servidor de Next.js recalcula con el catálogo de ejemplo. Hay una prueba que manipula el precio del carrito y comprueba que el pedido sale con el precio real.
+- **Validación en los dos lados**: las reglas de la contraseña son las mismas que las del backend, el código postal y el teléfono son españoles, y las acciones de servidor se autorizan solas, sin fiarse de que la página estuviera protegida.
+- **Modo demo**: sin `NEXUS_API_URL` todo el recorrido funciona igual, con cuentas y pedidos de demostración guardados en cookies cifradas del propio navegador, y un aviso para no usar contraseñas reales. El pago es siempre de demostración: no se cobra nada ni se piden datos de tarjeta.
+
+Pendiente en el backend: guardar en NexusCommerce la dirección de envío y la talla y el color de cada línea (ahora la tienda los conserva para la confirmación del último pedido).
 
 ## Marca
 

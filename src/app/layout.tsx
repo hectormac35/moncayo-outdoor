@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
@@ -48,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <PieDePagina />
         <CarritoLateral />
-        <EfectosScroll />
+        {/* Lee la ruta actual: en rutas dinámicas necesita su propio límite de Suspense. */}
+        <Suspense fallback={null}>
+          <EfectosScroll />
+        </Suspense>
       </body>
     </html>
   );

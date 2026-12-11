@@ -6,6 +6,7 @@
  * la tienda usa los datos de ejemplo: así la web publicada funciona siempre.
  */
 import { cacheLife } from "next/cache";
+import { urlApi } from "@/lib/api-base";
 import { buscarLocal, calcularFiltros, filtroAQuery } from "./busqueda-local";
 import { productosDemo } from "./datos-demo";
 import type {
@@ -18,10 +19,6 @@ import type {
 
 const TIEMPO_ESPERA_MS = 3000;
 
-function urlApi(): string | null {
-  const url = process.env.NEXUS_API_URL?.trim();
-  return url ? url.replace(/\/+$/, "") : null;
-}
 
 /** null = no hay API configurada o no ha respondido bien: se usa el modo demo. */
 async function pedirJson<T>(ruta: string): Promise<{ estado: number; datos: T | null } | null> {

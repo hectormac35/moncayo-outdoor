@@ -11,7 +11,7 @@ export function BotonCarrito() {
     <button
       type="button"
       onClick={abrir}
-      className="relative inline-flex h-10 items-center gap-2 rounded-full border border-grafito-3 px-3 text-sm sm:px-4 font-medium transition hover:border-hielo"
+      className="relative inline-flex h-9 items-center gap-2 rounded-full border border-grafito-3 px-2.5 text-sm font-medium sm:h-10 sm:px-4 transition hover:border-hielo"
       aria-label={`Abrir carrito, ${unidades} ${unidades === 1 ? "artículo" : "artículos"}`}
     >
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

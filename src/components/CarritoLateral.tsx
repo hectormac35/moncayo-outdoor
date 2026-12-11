@@ -88,13 +88,23 @@ export function CarritoLateral() {
             <span>Subtotal</span>
             <span className="font-semibold">{euros(subtotal(lineas))}</span>
           </div>
+          {lineas.length > 0 && (
+            <Link
+              href="/checkout"
+              onClick={cerrar}
+              tabIndex={abierto ? 0 : -1}
+              className="block bg-senal py-4 text-center font-display text-lg font-bold uppercase tracking-wider text-grafito transition hover:bg-senal-oscuro"
+            >
+              Tramitar pedido
+            </Link>
+          )}
           <Link
             href="/carrito"
             onClick={cerrar}
             tabIndex={abierto ? 0 : -1}
-            className="block bg-senal py-4 text-center font-display text-lg font-bold uppercase tracking-wider text-grafito transition hover:bg-senal-oscuro"
+            className="mt-3 block text-center text-sm text-niebla underline transition hover:text-hielo"
           >
-            Ver carrito y tramitar
+            Ver carrito
           </Link>
         </footer>
       </aside>
