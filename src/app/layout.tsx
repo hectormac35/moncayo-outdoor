@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Cabecera } from "@/components/Cabecera";
 import { CarritoLateral } from "@/components/CarritoLateral";
+import { EfectosScroll } from "@/components/EfectosScroll";
 import { PieDePagina } from "@/components/PieDePagina";
 import { ProveedorCarrito } from "@/components/ProveedorCarrito";
 
@@ -27,8 +29,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className="h-full">
+    <html lang="es" className="h-full" suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
+        {/* Se marca antes de pintar para que lo que aparece al hacer scroll no parpadee. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('con-movimiento')",
+          }}
+        />
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-senal focus:px-4 focus:py-2 focus:text-grafito">
           Saltar al contenido
         </a>
@@ -39,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <PieDePagina />
         <CarritoLateral />
+        <EfectosScroll />
       </body>
     </html>
   );

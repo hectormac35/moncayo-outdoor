@@ -13,12 +13,14 @@ Tienda online de una marca **ficticia** de material técnico de montaña, creada
 - **Next.js 16** (App Router, Cache Components y Partial Prerendering) + **React 19**
 - **TypeScript** y **Tailwind CSS 4** (sistema de diseño propio: colores, tipografías y animaciones)
 - **Zustand** para el carrito, guardado en el navegador
+- **GSAP + ScrollTrigger** y **Lenis** para los efectos de scroll
 - **Vitest** para las pruebas de la lógica de catálogo y carrito
 - Fuentes autoalojadas (Barlow Condensed e Inter) con Fontsource
 
 ## Funcionalidades
 
-- Portada a pantalla completa con animaciones de entrada (respeta `prefers-reduced-motion`)
+- Portada a pantalla completa con animaciones de entrada y parallax al bajar
+- **Efectos de scroll**: escena de montaña por capas (cielo, cordillera, crestas y saliente se mueven a distinta velocidad y el titular sale de detrás de las montañas), franja de novedades que avanza en horizontal al hacer scroll y elementos que aparecen al llegar a ellos. Scroll suave con Lenis. Con «reducir movimiento» activado en el sistema, todo se ve estático.
 - Secciones de **hombre y mujer** (la ropa y el calzado tienen versión de cada uno; mochilas, acampada y accesorios son unisex)
 - Catálogo con búsqueda, filtros por sección, categoría, talla, color, precio y stock, orden y paginación. Los filtros viven en la URL, así se pueden compartir y funcionan sin JavaScript.
 - Ficha de producto con galería, selector de color y talla, y URL legible (`/producto/bota-vignemale-gtx`)
@@ -75,6 +77,5 @@ Las fotografías de campaña y de producto están **generadas con IA a partir de
 ## Pendiente
 
 - Logotipo definitivo (vectorial en Illustrator)
-- Efectos de scroll con GSAP (parallax por capas, scroll horizontal) y scroll suave con Lenis
 - Tramitar pedidos con la API de pedidos de NexusCommerce (inicio de sesión con JWT)
 - Pruebas de extremo a extremo con Playwright

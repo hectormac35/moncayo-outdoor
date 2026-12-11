@@ -57,6 +57,12 @@
   @apply font-display text-sm font-medium uppercase tracking-[0.2em] text-niebla;
 }
 
+/* Con JavaScript y movimiento permitido, estos elementos esperan a entrar en pantalla para aparecer. */
+.con-movimiento [data-revelar] {
+  opacity: 0;
+  transform: translateY(2.5rem);
+}
+
 /* Quien pide menos movimiento en su sistema no ve animaciones. */
 @media (prefers-reduced-motion: reduce) {
   *,

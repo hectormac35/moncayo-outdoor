@@ -27,6 +27,7 @@ export function CarritoLateral() {
         className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${abierto ? "opacity-100" : "opacity-0"}`}
       />
       <aside
+        data-lenis-prevent
         role="dialog"
         aria-label="Carrito"
         className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-grafito-2 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.1,1)] ${abierto ? "translate-x-0" : "translate-x-full"}`}
