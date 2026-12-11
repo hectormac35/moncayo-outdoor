@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { DespertarApi } from "@/components/DespertarApi";
+import { modoCuentas } from "@/lib/cuenta/cuentas";
 import { euros } from "@/lib/formato";
 import { listarPedidos } from "@/lib/pedidos/pedidos";
 import { leerSesion } from "@/lib/sesion/sesion";
@@ -12,6 +14,7 @@ export const metadata: Metadata = { title: "Mi cuenta", robots: { index: false }
 export default function PaginaCuenta() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
+      {modoCuentas() === "api" && <DespertarApi />}
       <p className="etiqueta text-senal">Tu cuenta</p>
       <Suspense fallback={<div className="mt-6 h-80 animate-pulse bg-grafito-2" />}>
         <Cuenta />

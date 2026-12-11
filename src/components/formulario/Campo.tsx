@@ -1,4 +1,6 @@
-import type { InputHTMLAttributes } from "react";
+"use client";
+
+import { useEffect, useState, type InputHTMLAttributes } from "react";
 
 /** Campo de formulario con etiqueta y mensaje de error enlazados para lectores de pantalla. */
 export function Campo({
@@ -49,13 +51,32 @@ export function MensajeError({ mensaje }: { mensaje?: string }) {
 }
 
 export function BotonEnviar({ pendiente, children }: { pendiente: boolean; children: React.ReactNode }) {
+  const [lento, setLento] = useState(false);
+
+  // Si tarda, casi seguro que la API está despertando: se explica en vez de parecer colgado.
+  useEffect(() => {
+    if (!pendiente) return;
+    const temporizador = window.setTimeout(() => setLento(true), 4000);
+    return () => {
+      window.clearTimeout(temporizador);
+      setLento(false);
+    };
+  }, [pendiente]);
+
   return (
-    <button
-      type="submit"
-      disabled={pendiente}
-      className="w-full bg-senal py-4 font-display text-lg font-bold uppercase tracking-wider text-grafito transition hover:bg-senal-oscuro disabled:cursor-wait disabled:opacity-60"
-    >
-      {pendiente ? "Un momento…" : children}
-    </button>
+    <div>
+      <button
+        type="submit"
+        disabled={pendiente}
+        className="w-full bg-senal py-4 font-display text-lg font-bold uppercase tracking-wider text-grafito transition hover:bg-senal-oscuro disabled:cursor-wait disabled:opacity-60"
+      >
+        {pendiente ? (lento ? "Despertando el servidor…" : "Un momento…") : children}
+      </button>
+      {pendiente && lento && (
+        <p role="status" className="mt-2 text-center text-xs text-niebla">
+          El servidor de la demo se duerme si nadie lo usa. La primera vez puede tardar hasta un minuto.
+        </p>
+      )}
+    </div>
   );
 }

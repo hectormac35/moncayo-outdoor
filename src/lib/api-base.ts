@@ -14,12 +14,16 @@ export interface Problema {
   errors?: Record<string, string[]>;
 }
 
-const TIEMPO_ESPERA_MS = 5000;
+/**
+ * Las cuentas y los pedidos esperan hasta 70 s: en el plan gratuito de Render los servicios
+ * se duermen tras 15 minutos sin tráfico y tardan alrededor de un minuto en despertar.
+ */
+const TIEMPO_ESPERA_MS = 70_000;
 
 /** Llamada JSON a la API. estado 0 = no se ha podido conectar. */
 export async function llamarApi<T>(
   ruta: string,
-  opciones: { metodo?: "GET" | "POST"; cuerpo?: unknown; token?: string } = {},
+  opciones: { metodo?: "GET" | "POST"; cuerpo?: unknown; token?: string; esperaMs?: number } = {},
 ): Promise<RespuestaApi<T>> {
   const base = urlApi();
   if (!base) return { ok: false, estado: 0, problema: null };
@@ -34,7 +38,7 @@ export async function llamarApi<T>(
       },
       body: opciones.cuerpo === undefined ? undefined : JSON.stringify(opciones.cuerpo),
       cache: "no-store",
-      signal: AbortSignal.timeout(TIEMPO_ESPERA_MS),
+      signal: AbortSignal.timeout(opciones.esperaMs ?? TIEMPO_ESPERA_MS),
     });
 
     const texto = await respuesta.text();
@@ -47,4 +51,15 @@ export async function llamarApi<T>(
     console.warn(`[api] No se pudo conectar con ${ruta}`, error);
     return { ok: false, estado: 0, problema: null };
   }
+}
+
+/** Direcciones a las que llamar para despertar la API: el gateway y, si se indican, los servicios. */
+export function direccionesParaDespertar(): string[] {
+  const base = urlApi();
+  if (!base) return [];
+  const servicios = (process.env.NEXUS_SERVICIOS_DESPERTAR ?? "")
+    .split(",")
+    .map((url) => url.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  return [base, ...servicios].map((url) => `${url}/health/live`);
 }

@@ -83,6 +83,9 @@ Variables de entorno (ver `.env.example`):
 - `NEXT_PUBLIC_SITE_URL`: dirección pública, para las URL absolutas de la imagen al compartir.
 - `NEXUS_API_URL`: dirección del gateway de NexusCommerce. Sin ella, la tienda funciona en modo demo.
 - `SESSION_SECRET`: secreto de 32 caracteres o más para cifrar la sesión. Obligatorio con la API; en modo demo, si falta, se usa uno de demostración.
+- `NEXUS_SERVICIOS_DESPERTAR` (opcional): direcciones de los servicios de NexusCommerce que se despiertan a la vez que el gateway.
+
+La API de NexusCommerce está publicada en Render (plan gratuito) con PostgreSQL en Neon; la guía está en el repositorio de NexusCommerce (`docs/10-despliegue-render.md`). Como los servicios gratuitos se duermen tras 15 minutos sin uso, la tienda los despierta al abrir las páginas de cuenta y checkout, espera hasta 70 s en esas llamadas y avisa de la espera en el botón.
 
 ## Cuentas y pedidos
 
