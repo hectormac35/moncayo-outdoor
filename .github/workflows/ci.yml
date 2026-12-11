@@ -7,7 +7,7 @@ on:
 
 jobs:
   calidad:
-    name: Lint, tests y build
+    name: Lint, tests, build y pruebas en el navegador
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,3 +19,15 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Pruebas de extremo a extremo
+        run: npm run test:e2e
+      - name: Guardar el informe si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-playwright
+          path: playwright-report/
+          retention-days: 7

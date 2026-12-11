@@ -15,6 +15,7 @@ Tienda online de una marca **ficticia** de material técnico de montaña, creada
 - **Zustand** para el carrito, guardado en el navegador
 - **GSAP + ScrollTrigger** y **Lenis** para los efectos de scroll
 - **Vitest** para las pruebas de la lógica de catálogo y carrito
+- **Playwright** para las pruebas de extremo a extremo en navegador (escritorio y móvil), con **axe** para accesibilidad
 - Fuentes autoalojadas (Barlow Condensed e Inter) con Fontsource
 
 ## Funcionalidades
@@ -61,6 +62,16 @@ src/
 public/imagenes/       Fotos de campaña y de producto, y capas de parallax
 ```
 
+## Pruebas
+
+```bash
+npm test            # lógica de catálogo y carrito (Vitest)
+npm run build
+npm run test:e2e    # recorridos completos en Chromium, en escritorio y en móvil (Playwright)
+```
+
+Las pruebas de extremo a extremo hacen lo mismo que un cliente: recorren la portada, filtran el catálogo por sección, buscan productos, eligen talla y añaden al carrito (y comprueban que se guarda al recargar), cambian cantidades y visitan una página que no existe. También comprueban que la escena de capas reacciona al scroll, que con «reducir movimiento» no se activa el scroll suave y que la portada no tiene errores de accesibilidad graves (axe, WCAG 2 A y AA). Se ejecutan en GitHub Actions en cada cambio.
+
 ## Despliegue
 
 Publicada en **Vercel** (plan gratuito) con despliegue automático en cada `push` a `main`. GitHub Actions ejecuta lint, pruebas y build en cada cambio.
@@ -91,4 +102,3 @@ Las fotografías de campaña y de producto están **generadas con IA a partir de
 
 - Versión simplificada del símbolo para el favicon de 16 px
 - Tramitar pedidos con la API de pedidos de NexusCommerce (inicio de sesión con JWT)
-- Pruebas de extremo a extremo con Playwright
