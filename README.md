@@ -70,12 +70,25 @@ Variables de entorno (ver `.env.example`):
 - `NEXT_PUBLIC_SITE_URL`: dirección pública, para las URL absolutas de la imagen al compartir.
 - `NEXUS_API_URL`: dirección del gateway de NexusCommerce. Sin ella, la tienda funciona en modo demo.
 
+## Marca
+
+Logotipo propio basado en curvas de nivel: las líneas topográficas de una cumbre, que hablan de altitud, mapas y orientación. Versión principal con el símbolo y «MONCAYO» en hielo y «OUTDOOR» en naranja señal, sobre grafito. En la web es un SVG en línea (componente `Logotipo`, horizontal y vertical, en color o monocromo) y los archivos para descargar están en `public/logo/`.
+
+| Color | Uso | Hex |
+| --- | --- | --- |
+| Grafito | Fondo principal | `#15181C` |
+| Hielo | Texto y logotipo | `#E8ECEF` |
+| Niebla | Texto secundario | `#8A949E` |
+| Naranja señal | Acento y llamadas a la acción | `#FF5A1F` |
+
+Tipografías de la web: Barlow Condensed para titulares e Inter para el texto.
+
 ## Imágenes
 
 Las fotografías de campaña y de producto están **generadas con IA a partir de una dirección de arte propia** (estilo, paleta, encuadres y escenas definidos para la marca) y optimizadas para la web. La marca y los productos son ficticios.
 
 ## Pendiente
 
-- Logotipo definitivo (vectorial en Illustrator)
+- Versión simplificada del símbolo para el favicon de 16 px
 - Tramitar pedidos con la API de pedidos de NexusCommerce (inicio de sesión con JWT)
 - Pruebas de extremo a extremo con Playwright

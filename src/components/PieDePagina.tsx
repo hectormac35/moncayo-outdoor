@@ -6,7 +6,7 @@ export function PieDePagina() {
     <footer className="mt-24 border-t border-grafito-3 bg-grafito-2">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Logotipo />
+          <Logotipo variante="vertical" etiqueta="Moncayo Outdoor" className="h-24 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-niebla">
             Material técnico de montaña diseñado para el cierzo, la nieve y la roca. Desde Zaragoza.
           </p>

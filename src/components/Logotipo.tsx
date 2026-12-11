@@ -1,18 +1,36 @@
+import { LOGO_HORIZONTAL, LOGO_VERTICAL } from "./logotipo-trazos";
+
 /**
- * Logotipo PROVISIONAL: símbolo sencillo (la M del Moncayo cortada por el cierzo)
- * hasta tener el definitivo de Illustrator. Al cambiarlo, solo se toca este archivo.
+ * Logotipo de Moncayo Outdoor: curvas de nivel de la cumbre y el nombre.
+ * Versión principal: símbolo y «MONCAYO» en el color del texto, «OUTDOOR» en naranja señal.
+ * `monocromo` pinta todo en el color del texto (por ejemplo, sobre fotos o en una sola tinta).
  */
-export function Logotipo({ className = "" }: { className?: string }) {
+export function Logotipo({
+  variante = "horizontal",
+  monocromo = false,
+  etiqueta,
+  className = "h-8 w-auto",
+}: {
+  variante?: "horizontal" | "vertical";
+  monocromo?: boolean;
+  /** Texto para lectores de pantalla. Sin él, el logo es decorativo (útil si ya va dentro de un enlace con nombre). */
+  etiqueta?: string;
+  className?: string;
+}) {
+  const logo = variante === "vertical" ? LOGO_VERTICAL : LOGO_HORIZONTAL;
+  const acento = monocromo ? "currentColor" : "var(--color-senal)";
+
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 40 28" className="h-7 w-10" aria-hidden="true">
-        <path d="M2 26 L13 6 L20 17 L27 6 L38 26 Z" fill="currentColor" />
-        <path d="M6 15 H34" stroke="var(--color-grafito)" strokeWidth="2.2" />
-        <path d="M9 20 H31" stroke="var(--color-senal)" strokeWidth="2.2" />
-      </svg>
-      <span className="titular text-2xl leading-none">
-        Moncayo <span className="hidden font-medium text-niebla sm:inline">Outdoor</span>
-      </span>
-    </span>
+    <svg
+      viewBox={logo.viewBox}
+      className={className}
+      role={etiqueta ? "img" : undefined}
+      aria-label={etiqueta}
+      aria-hidden={etiqueta ? undefined : true}
+    >
+      <path transform={logo.simbolo.transform} d={logo.simbolo.d} fill="currentColor" />
+      <path transform={logo.nombre.transform} d={logo.nombre.d} fill="currentColor" />
+      <path transform={logo.outdoor.transform} d={logo.outdoor.d} fill={acento} />
+    </svg>
   );
 }
