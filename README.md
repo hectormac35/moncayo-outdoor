@@ -1,5 +1,11 @@
 # Moncayo Outdoor · Tienda de material de montaña
 
+[![CI](https://github.com/hectormac35/moncayo-outdoor/actions/workflows/ci.yml/badge.svg)](https://github.com/hectormac35/moncayo-outdoor/actions/workflows/ci.yml)
+
+**Web publicada:** https://moncayo-outdoor.vercel.app
+
+![Portada de Moncayo Outdoor](public/imagenes/compartir.jpg)
+
 Tienda online de una marca **ficticia** de material técnico de montaña, creada como proyecto de portfolio de diseño gráfico y desarrollo frontend. Usa como backend la API de [NexusCommerce](https://github.com/hectormac35/NexusCommerce) (microservicios .NET).
 
 ## Tecnologías
@@ -53,6 +59,15 @@ src/
 public/imagenes/       Fotos de campaña y de producto, y capas de parallax
 ```
 
+## Despliegue
+
+Publicada en **Vercel** (plan gratuito) con despliegue automático en cada `push` a `main`. GitHub Actions ejecuta lint, pruebas y build en cada cambio.
+
+Variables de entorno (ver `.env.example`):
+
+- `NEXT_PUBLIC_SITE_URL`: dirección pública, para las URL absolutas de la imagen al compartir.
+- `NEXUS_API_URL`: dirección del gateway de NexusCommerce. Sin ella, la tienda funciona en modo demo.
+
 ## Imágenes
 
 Las fotografías de campaña y de producto están **generadas con IA a partir de una dirección de arte propia** (estilo, paleta, encuadres y escenas definidos para la marca) y optimizadas para la web. La marca y los productos son ficticios.
@@ -62,4 +77,4 @@ Las fotografías de campaña y de producto están **generadas con IA a partir de
 - Logotipo definitivo (vectorial en Illustrator)
 - Efectos de scroll con GSAP (parallax por capas, scroll horizontal) y scroll suave con Lenis
 - Tramitar pedidos con la API de pedidos de NexusCommerce (inicio de sesión con JWT)
-- Pruebas de extremo a extremo con Playwright y despliegue en Vercel
+- Pruebas de extremo a extremo con Playwright
