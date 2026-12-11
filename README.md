@@ -93,11 +93,11 @@ El recorrido de compra completo: carrito → entrar o crear cuenta → datos de 
 
 - **Sesión segura (patrón BFF)**: el inicio de sesión lo hace el servidor de Next.js contra el servicio de identidad de NexusCommerce. Los tokens JWT se guardan **cifrados** (JWE, A256GCM) en una cookie `httpOnly` y `SameSite=Lax`: el JavaScript del navegador nunca los ve.
 - **Renovación automática**: el `proxy` de Next.js protege `/cuenta`, `/checkout` y `/pedido` y, cuando el token de acceso (15 min) está a punto de caducar, lo renueva con el de refresco (7 días). Como NexusCommerce rota los tokens de refresco, las precargas no renuevan, para que no se pisen.
-- **El precio no lo pone el navegador**: al confirmar solo viaja qué producto, cuántas unidades, talla y color. Con la API, NexusCommerce saca el usuario del token y el precio del catálogo; en modo demo, el servidor de Next.js recalcula con el catálogo de ejemplo. Hay una prueba que manipula el precio del carrito y comprueba que el pedido sale con el precio real.
+- **El precio no lo pone el navegador**: al confirmar solo viaja qué producto, cuántas unidades, talla, color y la dirección de envío. Con la API, NexusCommerce saca el usuario del token y el precio del catálogo; en modo demo, el servidor de Next.js recalcula con el catálogo de ejemplo. Hay una prueba que manipula el precio del carrito y comprueba que el pedido sale con el precio real.
 - **Validación en los dos lados**: las reglas de la contraseña son las mismas que las del backend, el código postal y el teléfono son españoles, y las acciones de servidor se autorizan solas, sin fiarse de que la página estuviera protegida.
 - **Modo demo**: sin `NEXUS_API_URL` todo el recorrido funciona igual, con cuentas y pedidos de demostración guardados en cookies cifradas del propio navegador, y un aviso para no usar contraseñas reales. El pago es siempre de demostración: no se cobra nada ni se piden datos de tarjeta.
 
-Pendiente en el backend: guardar en NexusCommerce la dirección de envío y la talla y el color de cada línea (ahora la tienda los conserva para la confirmación del último pedido).
+Con la API, NexusCommerce guarda también la dirección de envío y la talla y el color de cada línea, así que el detalle de un pedido sale completo desde cualquier dispositivo.
 
 ## Marca
 

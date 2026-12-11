@@ -5,7 +5,7 @@ import { productosDemo } from "@/lib/catalogo/datos-demo";
 import type { DatosEnvio } from "@/lib/cuenta/validacion";
 import { abrir, sellar } from "@/lib/sesion/cifrado";
 import { opcionesCookie, type Sesion } from "@/lib/sesion/tipos";
-import { agruparPorProducto, costeEnvioDe, valorarLineas } from "./calculo";
+import { costeEnvioDe, lineasParaApi, valorarLineas } from "./calculo";
 import type { LineaSolicitada, Pedido, ResumenPedido } from "./tipos";
 
 /** Detalle completo del último pedido hecho desde este navegador (para la confirmación). */
@@ -28,11 +28,14 @@ interface PedidoApi {
   estado: string;
   total: number;
   fechaCreacionUtc: string;
-  lineas: { productoId: string; nombreProducto: string; precioUnitario: number; cantidad: number }[];
+  lineas: { productoId: string; nombreProducto: string; precioUnitario: number; cantidad: number; talla?: string | null; color?: string | null }[];
+  /** Null en pedidos anteriores a que NexusCommerce guardara la dirección. */
+  direccionEnvio?: DatosEnvio | null;
 }
 
 /**
- * Crea el pedido. Solo viaja qué producto y cuántas unidades: el precio lo pone el servidor.
+ * Crea el pedido. Viaja qué producto, en qué talla y color, cuántas unidades y a dónde se envía:
+ * el precio lo pone el servidor.
  * Con la API, el usuario sale del token y NexusCommerce lee los precios del catálogo.
  * En modo demo, el servidor de Next.js hace lo mismo con el catálogo de ejemplo.
  */
@@ -43,7 +46,7 @@ export async function crearPedido(sesion: Sesion, lineas: LineaSolicitada[], env
   let pedido: Pedido;
   if (sesion.modo === "api" && sesion.tokens) {
     const respuesta = await llamarApi<PedidoCreadoApi>("/api/pedidos", {
-      cuerpo: { lineas: agruparPorProducto(lineas) },
+      cuerpo: { lineas: lineasParaApi(lineas), direccionEnvio: envio },
       token: sesion.tokens.acceso,
     });
     if (!respuesta.ok) {
@@ -115,12 +118,15 @@ export async function obtenerPedido(sesion: Sesion, id: string): Promise<Pedido 
       id: p.pedidoId,
       fecha: p.fechaCreacionUtc,
       estado: p.estado,
-      // Talla y color solo se conocen si el pedido se hizo desde este navegador.
-      lineas: local?.lineas ?? p.lineas.map((l) => ({ productoId: l.productoId, nombre: l.nombreProducto, precioUnitario: l.precioUnitario, cantidad: l.cantidad, talla: null, color: null })),
+      // NexusCommerce guarda talla, color y dirección. Los pedidos antiguos no los tienen:
+      // para esos se usa lo que quedó en este navegador, si es el mismo pedido.
+      lineas: p.lineas.some((l) => l.talla || l.color) || !local
+        ? p.lineas.map((l) => ({ productoId: l.productoId, nombre: l.nombreProducto, precioUnitario: l.precioUnitario, cantidad: l.cantidad, talla: l.talla ?? null, color: l.color ?? null }))
+        : local.lineas,
       subtotal: p.total,
       envio,
       total: Math.round((p.total + envio) * 100) / 100,
-      datosEnvio: local?.datosEnvio ?? null,
+      datosEnvio: p.direccionEnvio ?? local?.datosEnvio ?? null,
       modo: "api",
     };
   }

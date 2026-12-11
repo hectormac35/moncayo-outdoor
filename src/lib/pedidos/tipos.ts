@@ -21,7 +21,7 @@ export interface Pedido {
   subtotal: number;
   envio: number;
   total: number;
-  /** Solo se conoce para el último pedido hecho desde este navegador. */
+  /** Con la API viene de NexusCommerce; en modo demo, del último pedido de este navegador. */
   datosEnvio: DatosEnvio | null;
   modo: "api" | "demo";
 }

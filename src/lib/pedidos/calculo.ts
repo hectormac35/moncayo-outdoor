@@ -31,11 +31,18 @@ export function leerLineas(json: unknown): LineaSolicitada[] | null {
   return lineas;
 }
 
-/** Une las líneas del mismo producto: el servicio de pedidos trabaja por producto y cantidad. */
-export function agruparPorProducto(lineas: LineaSolicitada[]): { productoId: string; cantidad: number }[] {
-  const cantidades = new Map<string, number>();
-  for (const linea of lineas) cantidades.set(linea.productoId, (cantidades.get(linea.productoId) ?? 0) + linea.cantidad);
-  return [...cantidades].map(([productoId, cantidad]) => ({ productoId, cantidad }));
+/**
+ * Líneas tal y como las espera el servicio de pedidos: una por variante (producto, talla y color).
+ * Si la misma variante aparece dos veces, se suman las unidades. El precio nunca viaja.
+ */
+export function lineasParaApi(lineas: LineaSolicitada[]): LineaSolicitada[] {
+  const variantes = new Map<string, LineaSolicitada>();
+  for (const linea of lineas) {
+    const clave = JSON.stringify([linea.productoId, linea.talla, linea.color]);
+    const existente = variantes.get(clave);
+    variantes.set(clave, existente ? { ...existente, cantidad: existente.cantidad + linea.cantidad } : { ...linea });
+  }
+  return [...variantes.values()];
 }
 
 export function costeEnvioDe(subtotal: number): number {

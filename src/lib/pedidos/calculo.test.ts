@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { productosDemo } from "@/lib/catalogo/datos-demo";
-import { agruparPorProducto, leerLineas, valorarLineas } from "./calculo";
+import { leerLineas, lineasParaApi, valorarLineas } from "./calculo";
 
 const bota = productosDemo.find((p) => p.slug === "bota-vignemale-gtx-mujer")!;
 const guantes = productosDemo.find((p) => p.slug === "guantes-tozal-alpine")!;
@@ -33,12 +33,16 @@ describe("valorar con precios del catálogo", () => {
     const r = valorarLineas([{ productoId: bota.id, talla: "XL", color: null, cantidad: 1 }], productosDemo);
     expect(r.ok).toBe(false);
   });
-  it("agrupa las tallas del mismo producto para el servicio de pedidos", () => {
+  it("manda cada talla en su propia línea y suma las variantes repetidas", () => {
     expect(
-      agruparPorProducto([
+      lineasParaApi([
         { productoId: bota.id, talla: "38", color: null, cantidad: 1 },
         { productoId: bota.id, talla: "39", color: null, cantidad: 2 },
+        { productoId: bota.id, talla: "38", color: null, cantidad: 1 },
       ]),
-    ).toEqual([{ productoId: bota.id, cantidad: 3 }]);
+    ).toEqual([
+      { productoId: bota.id, talla: "38", color: null, cantidad: 2 },
+      { productoId: bota.id, talla: "39", color: null, cantidad: 2 },
+    ]);
   });
 });
