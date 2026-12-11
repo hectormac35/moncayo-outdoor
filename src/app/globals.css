@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Identidad de Moncayo Outdoor: técnica y premium, oscura y fría con un acento naranja. */
+@theme {
+  --color-grafito: #15181c;
+  --color-grafito-2: #1f242a;
+  --color-grafito-3: #2b323a;
+  --color-niebla: #8a949e;
+  --color-hielo: #e8ecef;
+  --color-senal: #ff5a1f;
+  --color-senal-oscuro: #e04812;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-revelar: revelar 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  --animate-acercar: acercar 2.4s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  --animate-subir: subir 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+
+  @keyframes revelar {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes acercar {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-grafito font-sans text-hielo antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-senal;
+  }
+
+  ::selection {
+    @apply bg-senal text-grafito;
+  }
+}
+
+@utility titular {
+  @apply font-display font-bold uppercase leading-[0.9] tracking-tight;
+}
+
+@utility etiqueta {
+  @apply font-display text-sm font-medium uppercase tracking-[0.2em] text-niebla;
+}
+
+/* Quien pide menos movimiento en su sistema no ve animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

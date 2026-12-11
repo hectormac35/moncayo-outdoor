@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moncayo Outdoor · Tienda de material de montaña
 
-## Getting Started
+Tienda online de una marca **ficticia** de material técnico de montaña, creada como proyecto de portfolio de diseño gráfico y desarrollo frontend. Usa como backend la API de [NexusCommerce](https://github.com/hectormac35/NexusCommerce) (microservicios .NET).
 
-First, run the development server:
+## Tecnologías
+
+- **Next.js 16** (App Router, Cache Components y Partial Prerendering) + **React 19**
+- **TypeScript** y **Tailwind CSS 4** (sistema de diseño propio: colores, tipografías y animaciones)
+- **Zustand** para el carrito, guardado en el navegador
+- **Vitest** para las pruebas de la lógica de catálogo y carrito
+- Fuentes autoalojadas (Barlow Condensed e Inter) con Fontsource
+
+## Funcionalidades
+
+- Portada a pantalla completa con animaciones de entrada (respeta `prefers-reduced-motion`)
+- Secciones de **hombre y mujer** (la ropa y el calzado tienen versión de cada uno; mochilas, acampada y accesorios son unisex)
+- Catálogo con búsqueda, filtros por sección, categoría, talla, color, precio y stock, orden y paginación. Los filtros viven en la URL, así se pueden compartir y funcionan sin JavaScript.
+- Ficha de producto con galería, selector de color y talla, y URL legible (`/producto/bota-vignemale-gtx`)
+- Carrito lateral y página de carrito con cálculo de envío
+- **Modo demo**: si la API no está configurada o no responde, la tienda usa un catálogo de ejemplo con los mismos 31 productos que NexusCommerce, así la web publicada funciona siempre.
+
+## Puesta en marcha
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000 (modo demo)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Para usar la API real, arranca NexusCommerce (`docker compose up`) y crea un archivo `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXUS_API_URL=http://localhost:5080
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm start` | Sirve el build |
+| `npm test` | Pruebas con Vitest |
+| `npm run lint` | ESLint |
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                 Páginas (inicio, catálogo, ficha, carrito)
+  components/          Componentes de interfaz
+  lib/catalogo/        Cliente de la API, modo demo y lógica de búsqueda
+  lib/carrito/         Lógica del carrito (funciones puras) y estado con Zustand
+public/imagenes/       Fotos de campaña y de producto, y capas de parallax
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Imágenes
 
-## Deploy on Vercel
+Las fotografías de campaña y de producto están **generadas con IA a partir de una dirección de arte propia** (estilo, paleta, encuadres y escenas definidos para la marca) y optimizadas para la web. La marca y los productos son ficticios.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pendiente
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Logotipo definitivo (vectorial en Illustrator)
+- Efectos de scroll con GSAP (parallax por capas, scroll horizontal) y scroll suave con Lenis
+- Tramitar pedidos con la API de pedidos de NexusCommerce (inicio de sesión con JWT)
+- Pruebas de extremo a extremo con Playwright y despliegue en Vercel

@@ -1,69 +1,126 @@
 import Image from "next/image";
+import Link from "next/link";
+import { AvisoDemo } from "@/components/AvisoDemo";
+import { RejillaProductos } from "@/components/TarjetaProducto";
+import { buscarProductos, obtenerFiltros } from "@/lib/catalogo/api";
 
-export default function Home() {
+export default async function Inicio() {
+  const [novedades, filtros] = await Promise.all([
+    buscarProductos({ orden: "novedades", tamanoPagina: 4 }),
+    obtenerFiltros(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Portada a pantalla completa */}
+      <section className="relative -mt-16 flex min-h-[100svh] items-end overflow-hidden">
+        <div className="absolute inset-0 animate-acercar">
+          <Image src="/imagenes/portada.jpg" alt="" fill preload sizes="100vw" className="object-cover" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="absolute inset-0 bg-gradient-to-t from-grafito via-grafito/30 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-40">
+          <p className="etiqueta animate-subir text-senal [animation-delay:200ms]">Colección invierno 2026</p>
+          <h1 className="titular mt-4 animate-revelar text-[clamp(3.5rem,11vw,10rem)] [animation-delay:350ms]">
+            Hecho para
+            <br />
+            el cierzo
+          </h1>
+          <p className="mt-6 max-w-lg animate-subir text-lg text-hielo/80 [animation-delay:700ms]">
+            Material técnico de montaña probado en el Moncayo y el Pirineo. Impermeable, ligero y sin concesiones.
+          </p>
+          <div className="mt-10 flex animate-subir flex-wrap gap-4 [animation-delay:900ms]">
+            <Link
+              href="/productos"
+              className="bg-senal px-8 py-4 font-display text-lg font-bold uppercase tracking-wider text-grafito transition hover:bg-senal-oscuro"
+            >
+              Ver catálogo
+            </Link>
+            <Link
+              href="/productos?categoria=Chaquetas"
+              className="border border-hielo/40 px-8 py-4 font-display text-lg font-bold uppercase tracking-wider transition hover:border-hielo"
+            >
+              Chaquetas
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <AvisoDemo origen={novedades.origen} />
+
+      {/* Secciones de hombre y de mujer */}
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 pt-16 md:grid-cols-2" aria-label="Comprar por sección">
+        {filtros.datos.generos.map((genero) => (
+          <Link
+            key={genero.nombre}
+            href={`/productos?genero=${genero.nombre}`}
+            className="group relative block aspect-[4/5] overflow-hidden md:aspect-[3/4]"
           >
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={`/imagenes/seccion-${genero.nombre.toLowerCase()}.jpg`}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover transition duration-1000 group-hover:scale-105"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="absolute inset-0 bg-gradient-to-t from-grafito/90 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-8">
+              <div>
+                <p className="etiqueta text-hielo/70">{genero.totalProductos} productos</p>
+                <h2 className="titular mt-2 text-6xl md:text-7xl">{genero.nombre}</h2>
+              </div>
+              <span className="border border-hielo/50 px-5 py-3 font-display font-bold uppercase tracking-wider transition group-hover:border-senal group-hover:bg-senal group-hover:text-grafito">
+                Comprar
+              </span>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      {/* Categorías */}
+      <section className="mx-auto max-w-7xl px-5 pt-20">
+        <h2 className="etiqueta">Explora por categoría</h2>
+        <ul className="mt-6 grid grid-cols-2 border-l border-t border-grafito-3 md:grid-cols-3 lg:grid-cols-6">
+          {filtros.datos.categorias.map((categoria) => (
+            <li key={categoria.nombre} className="border-b border-r border-grafito-3">
+              <Link
+                href={`/productos?categoria=${encodeURIComponent(categoria.nombre)}`}
+                className="group flex h-32 flex-col justify-between p-5 transition hover:bg-grafito-2"
+              >
+                <span className="titular text-2xl transition group-hover:text-senal">{categoria.nombre}</span>
+                <span className="text-sm text-niebla">{categoria.totalProductos} productos</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Novedades */}
+      <section className="mx-auto max-w-7xl px-5 pt-24">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="titular text-5xl md:text-6xl">Novedades</h2>
+          <Link href="/productos?orden=novedades" className="etiqueta transition hover:text-hielo">
+            Ver todo →
+          </Link>
         </div>
-      </main>
-    </div>
+        <RejillaProductos productos={novedades.datos.elementos} />
+      </section>
+
+      {/* Bloque editorial con dos colecciones */}
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 pt-24 md:grid-cols-2">
+        {[
+          { imagen: "/imagenes/coleccion-invierno.jpg", titulo: "Alta montaña invernal", texto: "Capas impermeables y plumón para las crestas del Pirineo.", enlace: "/productos?categoria=Chaquetas" },
+          { imagen: "/imagenes/coleccion-trail.jpg", titulo: "Trail y velocidad", texto: "Zapatillas y chalecos ligeros para subir rápido y bajar mejor.", enlace: "/productos?categoria=Calzado" },
+        ].map((coleccion) => (
+          <Link key={coleccion.titulo} href={coleccion.enlace} className="group relative block aspect-[4/3] overflow-hidden">
+            <Image src={coleccion.imagen} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-grafito/90 to-transparent" />
+            <div className="absolute bottom-0 p-8">
+              <h3 className="titular text-4xl">{coleccion.titulo}</h3>
+              <p className="mt-2 max-w-sm text-hielo/80">{coleccion.texto}</p>
+            </div>
+          </Link>
+        ))}
+      </section>
+    </>
   );
 }
